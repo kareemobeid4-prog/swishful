@@ -276,13 +276,16 @@ const ord=n=>n+((n%100>3&&n%100<21)?'th':['th','st','nd','rd'][n%10]||'th'),cap=
 const NET=(()=>{const U='https://hialtuveownfywxsxvrq.supabase.co',K='sb_publishable_W7Cz43vyeIRShKAkDvivRw_53RyTp5Y';if(!/^https?:/.test(U))return null;
 if(!/^[0-9a-f-]{36}$/.test(db.pid||'')){const h=[...crypto.getRandomValues(new Uint8Array(16))].map((v,i)=>(i===6?v&15|64:i===8?v&63|128:v).toString(16).padStart(2,'0')).join('');db.pid=h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');save()}
 db.rk=db.rk||{};db.sendq=db.sendq||[];
-const call=(f,b)=>fetch(U+'/rest/v1/rpc/gn_'+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_pid:db.pid,...b}),keepalive:true}).then(r=>r.ok?r.text().then(t=>t?JSON.parse(t):null):Promise.reject(r.status));
+const robot=()=>navigator.webdriver;
+const call=(f,b)=>f!=='peek'&&robot()?Promise.reject(0):fetch(U+'/rest/v1/rpc/gn_'+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(f==='peek'?b:{p_pid:db.pid,...b}),keepalive:true}).then(r=>r.ok?r.text().then(t=>t?JSON.parse(t):null):Promise.reject(r.status));
 const q=new URLSearchParams(location.search),ua=navigator.userAgent,via=/^#g-/.test(location.hash);let ref='';try{ref=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}
 const WHERE=[['tiktok',/tiktok|musical_ly|bytedance/i],['instagram',/instagram/i],['snapchat',/snapchat/i],['facebook',/facebook|fb\.com|fban|fbav/i],['x',/^t\.co$|twitter|^x\.com$/i],['reddit',/reddit/i],['youtube',/youtu/i],['discord',/discord/i],['google',/google\./i],['bing',/bing\.|duckduckgo|yahoo\./i],['claude',/claude\.ai|claudeusercontent/i]];
 const src=q.get('f')||q.get('utm_source')||(via?'friend':'')||(WHERE.find(([,r])=>r.test(ref)||r.test(ua))||[])[0]||(ref&&ref!==location.hostname?ref:'')||'direct',dev=/iPad|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'phone':'computer';let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
 if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 const me={n:0,label:'',day:-1,wait:null};
-me.hello=()=>{const d=dayN();if(me.day===d)return me.wait;me.day=d;return me.wait=call('hello',{p_day:d,p_src:src,p_dev:dev,p_tz:tz,p_look:db.look,p_via:via}).then(r=>{me.n=r.n||0;me.label=r.label||'';if(r.fresh){for(const k in r.fresh)if(!db.fr[k])db.fr[k]=r.fresh[k];save()}flush()}).catch(()=>{me.day=-1})};
+/* opening the page only reads. Somebody counts as a player once they touch the game, so bots that scan new websites never do */
+me.hello=()=>{const d=dayN();if(me.day===d)return me.wait;me.day=d;return me.wait=call('peek',{p_day:d,p_src:src}).then(r=>{me.n=r.n||0;me.label=r.label||'';if(r.fresh){for(const k in r.fresh)if(!db.fr[k])db.fr[k]=r.fresh[k];save()}flush()}).catch(()=>{me.day=-1})};
+let seen=-1;const touch=e=>{const d=dayN();if(!e.isTrusted||seen===d)return;seen=d;call('hello',{p_day:d,p_src:src,p_dev:dev,p_tz:tz,p_look:db.look,p_via:via}).catch(()=>{seen=-1})};for(const t of['pointerdown','keydown'])addEventListener(t,touch,{capture:true,passive:true});
 me.start=(c,v)=>{if(c[0]!=='1')call('start',{p_day:dayN(),p_code:c,p_via:v}).catch(()=>{})};
 let busy=0;const flush=async()=>{if(busy)return;busy=1;try{while(db.sendq.length){const b=db.sendq[0];let r;try{r=await call('finish',b)}catch(e){if(e!==400&&e!==422)break;r=null}db.sendq=db.sendq.filter(x=>x!==b);if(r)db.rk[b.p_code]=r;save();if(r&&me.on)me.on(b.p_code)}}finally{busy=0}};
 me.finish=(c,p,v)=>{if(c[0]==='1')return;db.sendq=db.sendq.filter(x=>x.p_code!==c).concat({p_day:dayN(),p_code:c,p_p:p,p_look:db.look,p_via:v}).slice(-20);save();flush()};
