@@ -1,0 +1,35 @@
+{
+ "name": "Swishful Thinking",
+ "short_name": "Swishful",
+ "description": "7 new hoops questions every day. Trades, famous shots, draft picks, mystery players. Buzz the second you know it, then send your score to the group chat.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1B1222",
+ "theme_color": "#1B1222",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

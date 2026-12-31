@@ -1,2 +1,3 @@
-# swishful
-Swishful Thinking: a daily basketball trivia game
+# Swishful Thinking
+
+A daily basketball trivia game. Seven questions, one try.
