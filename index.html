@@ -294,7 +294,7 @@ const app=$('app'),cvs=$('cv'),cx=cvs.getContext('2d');let S=3,LW=130,LH=233,BG=
 const ARENA=[{h:'#2F6BE0',d:'#1D459B',seat:'#232A5C',f:['#DDA55F','#D19853','#BF8746'],l:'#fff'},{h:'#E23B3B',d:'#98222E',seat:'#4A1C2C',f:['#E8B973','#DCAA62','#C99750'],l:'#fff'},{h:'#1FA05A',d:'#126239',seat:'#183A33',f:['#D49C5B','#C68D4C','#B27B3D'],l:'#fff',pq:1},{h:'#2B2338',d:'#1B1525',seat:'#1D1527',f:['#C08546','#B1773A','#9C672F'],l:'#FFC928',nt:1}];
 const A={q:0,mode:'menu',cheer:0,boo:0,led:null,fl:0,court:null,five:null,men:[],pals:[],ball:-1,me:'idle',meT:0,down:0,off:1,shot:null,flash:[]};
 const R=e=>{const a=e.getBoundingClientRect(),o=app.getBoundingClientRect();return{x:Math.round((a.left-o.left)/S),y:Math.round((a.top-o.top)/S),w:Math.round(a.width/S),h:Math.round(a.height/S)}};
-function size(){const w=app.clientWidth,h=app.clientHeight;S=w<440&&h<900?3:h<640?3:4;if(w<330)S=2;LW=Math.ceil(w/S);LH=Math.ceil(h/S);cvs.width=LW;cvs.height=LH;cvs.style.width=LW*S+'px';cvs.style.height=LH*S+'px';document.documentElement.style.setProperty('--s',S+'px');lay()}
+function size(){const w=app.clientWidth,h=app.clientHeight;S=w<440&&h<900?3:h<700?3:4;if(w<330)S=2;LW=Math.ceil(w/S);LH=Math.ceil(h/S);cvs.width=LW;cvs.height=LH;cvs.style.width=LW*S+'px';cvs.style.height=LH*S+'px';document.documentElement.style.setProperty('--s',S+'px');lay()}
 const rect=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0)};
 function pbox(g,x,y,w,h,c,r){g.fillStyle=c;r=r||2;for(let i=0;i<r;i++){const d=r-i;g.fillRect(x+d,y+i,w-d*2,1);g.fillRect(x+d,y+h-1-i,w-d*2,1)}g.fillRect(x,y+r,w,h-r*2)}
 const hsh=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=Math.imul(h^h>>>13,1274126177);return(h^h>>>16)>>>0};
@@ -474,7 +474,7 @@ const send=k=>()=>{const t=msg(code).join('\n');if(navigator.share&&matchMedia('
 at=n!==null;document.body.classList.toggle('hm',code!==td)}
 /* how today went for everybody */
 const topPct=k=>Math.max(1,Math.ceil(k.rank/k.n*100)),num1=n=>n.toLocaleString('en-US');
-function live2(code){const k=NET&&code[1]==='d'&&db.rk[code],me=db.games[code];if($('bub'))$('bub').innerHTML=E(msg(code)[0])+`<br><u>${E(LINK.replace(/^https?:\/\//,'').slice(0,26)).replace(/\/$/,'')}${LINK.length>34?'\u2026':''}</u>`;if(!k||!me)return;
+function live2(code){const k=NET&&code[1]==='d'&&db.rk[code],me=db.games[code];if($('bub'))$('bub').innerHTML=E(msg(code)[0])+`<br><u>${E((s=>{const h=s.split('/')[0];return s.length<31?s:h.length>14?h:s.slice(0,26)+'\u2026'})(LINK.replace(/^https?:\/\//,'').replace(/\/$/,'')))}</u>`;if(!k||!me)return;
 if(k.n>=5&&$('rk')){$('rk').hidden=false;$('rk').textContent=k.n>=40&&topPct(k)<=50?`Top ${topPct(k)}% of ${num1(k.n)}`:`${ord(k.rank)} of ${num1(k.n)} today`}
 if(k.n>=10&&$('hs')){const t=total(me.p),b=Math.min(15,Math.floor(t/2/25)),mx=Math.max(...k.hist);$('hs').hidden=false;$('hs').innerHTML=`<p>Better than ${Math.round(k.below/Math.max(1,k.n-1)*100)}% of today's players</p><div class="hist">${k.hist.map((v,i)=>`<i class="${i===b?'me':''}" style="height:${v?Math.max(6,Math.round(v/mx*100)):3}%"></i>`).join('')}</div><div class="hx"><span>0</span><span>Average ${k.avg}</span><span>800</span></div>`}
 if(k.n>=10)document.querySelectorAll('[data-q]').forEach(e=>{const v=k.ok[+e.dataset.q];if(v!==undefined)e.textContent=` ${Math.round(v/k.n*100)}% got it`})}
@@ -494,8 +494,8 @@ try{navigator.clipboard.writeText(t).then(ok,old)}catch(e){old()}}
 /* ---------- start ---------- */
 function start(code){if(db.games[code]&&db.games[code].done)return results(code);play(code)}
 const EDIT=`<div class="edit">${['Skin','Hair','Jersey','Extra'].map((x,i)=>`<button type="button" class="bx" data-e="${i}">${x}</button>`).join('')}</div>`;
-function editable(k){const me=()=>cast([[db.look,'You','idle',.5,big2(56),0,0,1]]);stand(me);document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const L=look(db.look),i=+b.dataset.e;if(i===0)L.s=(L.s+1)%5;if(i===1)L.h=(L.h+1)%8;if(i===2)L.j=(L.j+1)%10;if(i===3)L.x=(L.x+1)%5;db.look=mkLook(L.s,L.h,L.j,L.x);save();SFX.tap();me()})}
-const topH=()=>Math.round(app.clientHeight*(app.clientHeight<725?.295:.34)/S)*S,big2=(n,p)=>{const f=document.querySelector('[data-fl]');return f&&f.clientHeight/S>=n?2:1};
+function editable(k){const me=()=>cast([[db.look,'You','idle',.5,big2(68),0,0,1]]);stand(me);document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const L=look(db.look),i=+b.dataset.e;if(i===0)L.s=(L.s+1)%5;if(i===1)L.h=(L.h+1)%8;if(i===2)L.j=(L.j+1)%10;if(i===3)L.x=(L.x+1)%5;db.look=mkLook(L.s,L.h,L.j,L.x);save();SFX.tap();me()})}
+const topH=()=>Math.round(app.clientHeight*(app.clientHeight<700?.27:app.clientHeight<725?.295:.34)/S)*S,big2=(n,p)=>{const f=document.querySelector('[data-fl]');return f&&f.clientHeight/S>=n?2:1};
 const top=(h,l)=>`<div style="flex:none;height:${topH()}px;display:flex;align-items:center;justify-content:center;align-self:stretch">${h}</div><div class="led" data-led>${l}</div><div data-fl style="flex:1;align-self:stretch"></div>`;
 function home(){const c=todayCode();shown=dayN();if(db.games[c]&&db.games[c].done)return results(c);
 menu(0,`${top(`<h1 class="wd logo" style="font-size:${Math.min(150,topH()*(BR.k?.5:.66),app.clientWidth*.94/(Math.max(...BR.l.map(x=>x.length))*.4))}px">${BR.k?`<small>${BR.k}</small>`:''}${BR.l[0]}<br><i>${BR.l[1]}</i></h1>`,dlab(dayN(),1))}${EDIT}<p class="hint bx" style="margin:8px 0 6px">7 new questions a day. One try.<br><span id="cn">Buzz the second you know it.</span></p>`);editable();alt(INF,unlimited);cta(db.on[c]?'Keep going':'Tip off',()=>tip(c));at=1;scr='home';if(NET){const f=()=>{if(scr==='home'&&NET.n>=20)$('cn').textContent=num1(NET.n)+' played today so far.'};f();NET.hello().then(f)}}
