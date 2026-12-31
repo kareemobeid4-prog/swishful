@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /office.html
-Sitemap: https://kareemobeid4-prog.github.io/swishful/sitemap.xml
+Sitemap: https://swishfulthinking.com/sitemap.xml
