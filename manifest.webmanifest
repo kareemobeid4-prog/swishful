@@ -1,7 +1,7 @@
 {
  "name": "Swishful Thinking",
  "short_name": "Swishful",
- "description": "7 new hoops questions every day. Trades, famous shots, draft picks, mystery players. Buzz the second you know it, then send your score to the group chat.",
+ "description": "7 new NBA questions and 7 new NFL questions every day. Trades, famous plays, draft picks, mystery players. Buzz the second you know it, then send your score to the group chat.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

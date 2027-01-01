@@ -1,3 +1,3 @@
 # Swishful Thinking
 
-A daily basketball trivia game. Seven questions, one try.
+A daily NBA and NFL trivia game. Seven questions each, one try.
